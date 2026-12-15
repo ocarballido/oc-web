@@ -11,9 +11,7 @@ import hygraph from '@/lib/cms/client';
 import { mapPortfolioCard } from '@/lib/cms/mappers/portfolio-items';
 import { DEFAULT_LOCALE } from '@/config/config-constants';
 
-import OcPortfolioCardCover from '@/components/molecules/portfolio-card-cover';
-import OcPortfolioCard from '@/components/molecules/portfolio-card';
-import { OcInView } from '@/components/atoms/in-view';
+import OcProjects from '@/components/organisms/projects';
 
 export const revalidate = 300;
 
@@ -39,45 +37,9 @@ export default async function ProjectsPage({ params }: PageProps) {
 		locales: [locale, DEFAULT_LOCALE],
 	});
 
-	const mapped = (data.portfolioItems ?? []).map(mapPortfolioCard);
+	const projects = (data.portfolioItems ?? []).map(mapPortfolioCard);
 
-	// El featured más reciente va primero (cover card), el resto mantiene order por year_DESC
-	const featuredIndex = mapped.findIndex((i) => i.featured);
-	const items =
-		featuredIndex > 0
-			? [
-					mapped[featuredIndex],
-					...mapped.filter((_, i) => i !== featuredIndex),
-				]
-			: mapped;
+	if (!projects.length) notFound();
 
-	if (!items.length) notFound();
-
-	return (
-		<main className="px-6 flex flex-col flex-1">
-			<div className="py-6 max-w-7xl w-full mx-auto flex flex-col gap-6">
-				<div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 items-start">
-					{items.map((item, index) =>
-						index === 0 ? (
-							<OcPortfolioCardCover
-								key={item.slug}
-								{...item}
-								locale={locale}
-								className="md:col-span-2 h-full"
-							/>
-						) : (
-							<OcInView
-								key={item.slug}
-								delay={(index % 4) * 90}
-								durationMs={650}
-								once={false}
-							>
-								<OcPortfolioCard {...item} locale={locale} />
-							</OcInView>
-						)
-					)}
-				</div>
-			</div>
-		</main>
-	);
+	return <OcProjects projects={projects} locale={locale} />;
 }

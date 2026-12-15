@@ -1,9 +1,11 @@
 import Image from 'next/image';
 
-import { ProjectDetail } from '@/types/types';
 import { OcInView } from '@/components/atoms/in-view';
 
-type ContentProps = Pick<ProjectDetail, 'title' | 'images'>;
+type ContentProps = {
+	title: string | null;
+	images: { url: string; id: string }[];
+};
 
 const OcImageGallery = ({ images, title }: ContentProps) => {
 	const graySvg = `<svg xmlns="http://www.w3.org/2000/svg" width="4" height="4"><rect width="4" height="4" fill="#e6effd" /></svg>`;

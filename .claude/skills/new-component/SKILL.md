@@ -9,9 +9,9 @@ description: Create a React component or SVG icon under src/components/ followin
 
 2. **Pick the level:**
     - `atoms/`: smallest pieces with no project components inside (`card`, `logo`, `image-responsive`, icons in `atoms/icon/<name>/`).
-    - `molecules/`: small compositions (`button`, `badge`, `card-project`, `footer`).
-    - `organisms/`: page sections (`app-bar`, `main-menu`, `modal`, `projects`).
-    - `templates/`: larger compositions (`image-gallery`, `research`).
+    - `molecules/`: small compositions (`button`, `badge`, `portfolio-card`, `footer`).
+    - `organisms/`: page sections (`app-bar`, `main-menu`, `projects`).
+    - `templates/`: larger compositions (`image-gallery`).
     - `layouts/` and `providers/`: base layout and context providers only.
 
 3. **File:** `src/components/<level>/<kebab-name>/index.tsx`, default export named `Oc<PascalName>`. Import it elsewhere as `@/components/<level>/<kebab-name>`.
