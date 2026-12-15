@@ -23,22 +23,13 @@
 		"role": "Role:",
 		"responsabilities": "Responsibilities:"
 	},
-	"SingleProjectSidebar": {
-		"develop": "Develop",
-		"design": "Design",
-		"visit": "Visit",
-		"description": "Description:",
-		"role": "Role:",
-		"tech": "Technologies:"
-	},
 	"CardCover": {
-		"recent": "More recent",
 		"seeProject": "View project",
 		"featured": "Featured"
 	},
 	"projectFilter": {
-		"develop": "Develop",
-		"design": "Design"
+		"label": "Filter projects",
+		"all": "All"
 	},
 	"MetadataCommon": {
 		"title": "Oscar Carballido | UI Developer",
@@ -47,12 +38,6 @@
 	},
 	"MetadataTrajectory": {
 		"title": "Oscar Carballido | Trayectory"
-	},
-	"MetadataDevelop": {
-		"title": "Projects | Develop"
-	},
-	"MetadataDesign": {
-		"title": "Projects | Design"
 	},
 	"MetadataSkills": {
 		"title": "Oscar Carballido | Skills"
@@ -79,13 +64,6 @@
 	},
 	"MoreAboutMe": {
 		"buttonLabel": "More about me"
-	},
-	"ResearchModal": {
-		"title": "Research summary",
-		"moreDetails": "Know more",
-		"user": "User",
-		"keyNeeds": "Key need",
-		"productResponse": "Product response"
 	},
 	"portfolioNav": {
 		"all": "All projects",

@@ -1,42 +1,4 @@
-export type CMSProject = {
-	id: string;
-	title: string | null;
-	shortDescription: string | null;
-	description: string | null;
-	client: string | null;
-	date: string;
-	role: string | null;
-	code: boolean | null;
-	design: boolean | null;
-	images: Array<CMSImage | null> | null;
-	technologies: Array<CMSBadge | null> | null;
-	problem?: CMSTitleSubtitleDescription | null;
-	users?: CMSTitleSubtitleDescription | null;
-	solution?: CMSTitleSubtitleDescription | null;
-	principles?: CMSTitleSubtitleDescription | null;
-	uxDecisions?: CMSTitleSubtitleDescription | null;
-	outcome?: CMSTitleSubtitleDescription | null;
-	needsTable?: NeedsTableRow[] | null;
-	link?: string | null;
-	thumbnail?: { url?: string | null } | null;
-};
-
 export type CMSBadge = { id?: string; badgeTitle: string };
-
-export type CMSTitleSubtitleDescription = {
-	id?: string;
-	title?: string;
-	subtitle?: string;
-	description?: string;
-	list?: string[];
-};
-
-type NeedsTableRow = {
-	id?: string;
-	user?: string;
-	need?: string;
-	solution?: string;
-};
 
 export type CMSTrajectory = {
 	id?: string;
@@ -47,19 +9,6 @@ export type CMSTrajectory = {
 	role: string | null;
 	responsabilities: string[];
 	tools?: CMSBadge[] | [];
-};
-
-export type CMSImage = {
-	url: string | null;
-	id: string | null;
-};
-
-export type CMSSingleProject = CMSProject;
-
-export type GetProjectByIdResponse = { project: CMSSingleProject | null };
-export type GetProjectByIdVariables = {
-	id: string;
-	locales: ('es' | 'en')[];
 };
 
 export type CMSThinkCardType = 'develop' | 'design';
@@ -123,6 +72,8 @@ export type CMSPortfolioProjectType = 'personal' | 'cliente' | 'empresa';
 
 export type CMSPortfolioDiscipline = 'design' | 'develop' | 'both';
 
+export type CMSPortfolioFilter = 'uxui' | 'designSystem' | 'tools';
+
 export type CMSPortfolioDesignDecision = {
 	decisionTitle: string;
 	decisionBody: CMSRichText;
@@ -140,6 +91,7 @@ export type CMSPortfolioItem = {
 
 	// META — nullable
 	discipline: CMSPortfolioDiscipline;
+	portfolioFilter: CMSPortfolioFilter | null;
 	stackInContext: string | null;
 	techStack: string[];
 	liveUrl: string | null;
@@ -194,6 +146,7 @@ export type GetPortfolioItemsResponse = {
 		| 'title'
 		| 'slug'
 		| 'portfolioType'
+		| 'portfolioFilter'
 		| 'discipline'
 		| 'year'
 		| 'roleAndScope'

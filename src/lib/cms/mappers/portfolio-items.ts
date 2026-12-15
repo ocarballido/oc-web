@@ -2,6 +2,7 @@ import type {
 	CMSPortfolioItem,
 	CMSPortfolioAsset,
 	CMSPortfolioDesignDecision,
+	CMSPortfolioFilter,
 } from '@/lib/cms/types';
 
 // ─── Domain types ─────────────────────────────────────────────────────────────
@@ -79,6 +80,7 @@ export type PortfolioCard = {
 	title: string;
 	slug: string;
 	portfolioType: string;
+	portfolioFilter: CMSPortfolioFilter;
 	discipline: 'design' | 'develop' | 'both';
 	year: number;
 	roleAndScope: string;
@@ -181,6 +183,7 @@ export function mapPortfolioCard(
 		| 'title'
 		| 'slug'
 		| 'portfolioType'
+		| 'portfolioFilter'
 		| 'discipline'
 		| 'year'
 		| 'roleAndScope'
@@ -194,6 +197,8 @@ export function mapPortfolioCard(
 		title: cms.title,
 		slug: cms.slug,
 		portfolioType: cms.portfolioType,
+		// Same default as the Hygraph field
+		portfolioFilter: cms.portfolioFilter ?? 'uxui',
 		discipline: cms.discipline,
 		year: cms.year,
 		roleAndScope: cms.roleAndScope,

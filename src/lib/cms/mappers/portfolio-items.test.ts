@@ -13,6 +13,7 @@ const makeItem = (
 	roleAndScope: 'Lead designer',
 	coverImage: { url: 'https://cdn.example.com/cover.webp' },
 	discipline: 'both',
+	portfolioFilter: null,
 	stackInContext: null,
 	techStack: [],
 	liveUrl: null,
@@ -117,6 +118,7 @@ describe('mapPortfolioCard', () => {
 			title: 'Design system',
 			slug: 'design-system',
 			portfolioType: 'empresa',
+			portfolioFilter: 'uxui',
 			discipline: 'both',
 			year: 2025,
 			roleAndScope: 'Lead designer',
@@ -125,5 +127,12 @@ describe('mapPortfolioCard', () => {
 			coverImage: { url: 'https://cdn.example.com/cover.webp' },
 			liveUrl: null,
 		});
+	});
+
+	it('keeps the portfolio filter set in the CMS', () => {
+		expect(
+			mapPortfolioCard(makeItem({ portfolioFilter: 'tools' }))
+				.portfolioFilter
+		).toBe('tools');
 	});
 });
